@@ -202,8 +202,8 @@ body {
 }
 .skeleton span {
   display: block; height: 14px; border-radius: 7px;
-  background: linear-gradient(90deg, var(--border) 25%, var(--primary) 50%, var(--border) 75%);
-  background-size: 300% 100%; opacity: .35; animation: brillo 1.2s linear infinite;
+  background: linear-gradient(90deg, var(--input-bg) 25%, color-mix(in srgb, var(--primary) 28%, var(--border)) 50%, var(--input-bg) 75%);
+  background-size: 300% 100%; animation: brillo 1.3s ease-in-out infinite;
 }
 .skeleton span:nth-child(1) { width: 55%; height: 18px; }
 .skeleton span:nth-child(3) { width: 30%; }

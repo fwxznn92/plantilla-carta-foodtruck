@@ -53,16 +53,44 @@ function limpiarPrecio(valor) {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** Indica si corresponde usar el proxy edge /api/menu (producción HTTPS). */
+function usarProxyMenu() {
+  try {
+    const h = window.location.hostname;
+    return window.location.protocol === "https:" && h !== "localhost" && h !== "127.0.0.1";
+  } catch (_) {
+    return false;
+  }
+}
+
+/** Descarga el texto CSV sin parámetros ni headers anti-caché. */
+async function descargarTextoCSV(targetUrl) {
+  const resp = await fetch(targetUrl);
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  return resp.text();
+}
+
 /**
  * Descarga el CSV y lo convierte en objetos según los encabezados de la fila 1.
+ * En producción HTTPS intenta primero el proxy edge `/api/menu?url=...` y cae
+ * automáticamente a la URL directa si el proxy no está disponible.
  * Ignora filas vacías o sin `nombre`.
  * @param {string} url URL del CSV publicado
  * @returns {Promise<Object[]>} filas con las columnas del modelo de datos
  */
 async function cargarMenuDesdeCSV(url) {
-  const resp = await fetch(url, { cache: "no-store" });
-  if (!resp.ok) throw new Error("HTTP " + resp.status);
-  const matriz = parsearCSV(await resp.text());
+  let textoCSV;
+  if (usarProxyMenu()) {
+    try {
+      textoCSV = await descargarTextoCSV(`/api/menu?url=${encodeURIComponent(url)}`);
+    } catch (_) {
+      textoCSV = await descargarTextoCSV(url);
+    }
+  } else {
+    textoCSV = await descargarTextoCSV(url);
+  }
+
+  const matriz = parsearCSV(textoCSV);
   if (!matriz.length) throw new Error("CSV vacío");
 
   // Encabezados dinámicos (fila 1), normalizados a minúsculas
