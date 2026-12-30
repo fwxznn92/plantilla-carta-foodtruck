@@ -95,8 +95,24 @@
     // Las categorías de la barra salen de los datos reales (sin duplicados)
     const grupos = Render.agrupar(filas);
 
+    const deliveryActivo = typeof Carrito !== "undefined" && Carrito.estaModoDeliveryActivo();
+    if (deliveryActivo) {
+      Carrito.sincronizarConCatalogo(filas);
+      Carrito.iniciarUI();
+    }
+
     const estado = { categoria: "Todos", texto: "" };
     const elCats = $("categorias"), elMenu = $("menu");
+
+    if (deliveryActivo) {
+      elMenu.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-accion]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        Carrito.cambiarCantidad(id, btn.dataset.accion === "agregar" ? 1 : -1);
+      });
+      Carrito.suscribir(() => actualizar());
+    }
 
     function actualizar() {
       const q = norm(estado.texto.trim());

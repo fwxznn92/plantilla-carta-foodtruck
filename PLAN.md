@@ -6,17 +6,18 @@ Stack: HTML5 + CSS3 + Vanilla JS. Sin frameworks, sin npm, sin build.
 ## Arquitectura
 
 ```
-index.html          Estructura semántica (header, barra sticky, menú, footer)
+index.html          Estructura semántica (header, barra sticky, menú, footer, barra/modal carrito)
 styles.css          Estilos mobile-first con variables CSS
 config.js           ÚNICO archivo editable por cliente (objeto CONFIG)
 js/csv.js           Descarga y parseo del CSV (cargarMenuDesdeCSV)
 js/datos-prueba.js  DATOS_PRUEBA (respaldo si no hay CSV o falla la red)
+js/carrito.js       Carrito por id de fila, localStorage y cierre por WhatsApp (Fase 4)
 js/render.js        Agrupación + renderizado (módulo Render)
-js/app.js           Orquestador: tema, marca, filtro, buscador
+js/app.js           Orquestador: tema, marca, filtro, buscador y eventos del carrito
 img/logo.svg        Logo (opcional; hay fallback tipográfico)
 ```
 
-Orden de carga: `config.js` → `datos-prueba.js` → `render.js` → `app.js`.
+Orden de carga: `config.js` → `datos-prueba.js` → `csv.js` → `carrito.js` → `render.js` → `app.js`.
 
 Separación de responsabilidades: `config` = qué cambia por cliente; `render` = HTML
 de la carta (sin lógica de negocio del cliente); `app` = conecta todo. El carrito
@@ -45,4 +46,6 @@ Reglas: 1 variante sin opción → precio destacado; 2+ → pastillas. Variante 
 1. **Fase 1 ✅ completada** — Carta de solo lectura con datos de prueba, tema configurable, filtro y buscador.
 2. **Fase 2 ✅ completada** — Datos desde Google Sheets publicado como CSV (`CONFIG.datos.csvUrl`) vía `js/csv.js` (parser CSV propio), skeleton de carga y respaldo automático a `DATOS_PRUEBA` si falla la red.
 3. **Fase 3** — Pulido: generador de QR, PWA/offline, fotos, SEO, rendimiento, despliegue (GitHub Pages/Netlify).
-4. **Fase 4** — Modo delivery: carrito, totales y pedido por WhatsApp (`modoDelivery: true`, `whatsapp`).
+4. **Fase 4 ✅ completada** — Modo delivery opcional: carrito por `id` único en `js/carrito.js` con persistencia en `localStorage`, controles `+` / `- N +` en tarjetas disponibles, barra flotante inferior y modal de cierre con envío por WhatsApp.
+   - **Activar permanentemente:** en `config.js`, cambia `CONFIG.funciones.modoDelivery: true`, define `whatsapp` (solo dígitos con código de país, ej. `"56946279902"`) y ajusta `metodosPago`.
+   - **Previsualizar sin editar `config.js`:** manteniendo `permitirModoUrl: true`, abre la carta con `?modo=delivery` en la URL para activar el carrito solo en esa sesión (o `?modo=carta` para forzar Solo Lectura).

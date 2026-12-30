@@ -46,10 +46,79 @@
     <a class="footer__maps" id="footer-maps" target="_blank" rel="noopener" hidden>Ver en Google Maps</a>
   </footer>
 
-  <!-- Orden: config → datos → lógica → orquestador -->
+  <!-- Barra flotante del carrito (solo visible en modoDelivery con ítems) -->
+  <aside class="carrito-barra" id="carrito-barra" aria-label="Resumen del pedido" hidden>
+    <div class="carrito-barra__inner">
+      <div class="carrito-barra__info">
+        <span class="carrito-barra__cant" id="carrito-barra-cant">0 ítems</span>
+        <span class="carrito-barra__total" id="carrito-barra-total">$0</span>
+      </div>
+      <button type="button" class="carrito-barra__btn" id="carrito-ver">Ver pedido</button>
+    </div>
+  </aside>
+
+  <!-- Modal / Drawer de cierre de pedido -->
+  <div class="carrito-modal" id="carrito-modal" role="dialog" aria-modal="true" aria-labelledby="carrito-modal-titulo" hidden>
+    <div class="carrito-drawer">
+      <header class="carrito-drawer__header">
+        <h2 class="carrito-drawer__titulo" id="carrito-modal-titulo">Tu pedido</h2>
+        <div class="carrito-drawer__acciones">
+          <button type="button" class="carrito-drawer__vaciar" id="carrito-vaciar">Vaciar</button>
+          <button type="button" class="carrito-drawer__cerrar" id="carrito-cerrar" aria-label="Cerrar pedido">✕</button>
+        </div>
+      </header>
+
+      <div class="carrito-drawer__body">
+        <div class="carrito-lista" id="carrito-lista"></div>
+
+        <form class="carrito-form" id="carrito-form" novalidate>
+          <div class="campo">
+            <label class="campo__label" for="cliente-nombre">Nombre <span class="campo__req">*</span></label>
+            <input class="campo__input" type="text" id="cliente-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="campo">
+            <span class="campo__label">Tipo de entrega</span>
+            <div class="pills-grupo" id="carrito-entrega" role="group" aria-label="Tipo de entrega">
+              <button type="button" class="pill-opcion pill-opcion--activa" data-entrega="Retiro en local" aria-pressed="true">Retiro en local</button>
+              <button type="button" class="pill-opcion" data-entrega="Delivery" aria-pressed="false">Delivery</button>
+            </div>
+          </div>
+
+          <div class="campo" id="campo-direccion" hidden>
+            <label class="campo__label" for="cliente-direccion">Dirección <span class="campo__req">*</span></label>
+            <input class="campo__input" type="text" id="cliente-direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, depto o referencia">
+          </div>
+
+          <div class="campo">
+            <span class="campo__label">Medio de pago</span>
+            <div class="pills-grupo" id="carrito-pagos" role="group" aria-label="Medio de pago"></div>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="cliente-obs">Observaciones <span class="campo__opc">(opcional)</span></label>
+            <textarea class="campo__input campo__textarea" id="cliente-obs" name="observaciones" rows="2" placeholder="Sin tomate, mayo aparte, etc."></textarea>
+          </div>
+
+          <p class="carrito-error" id="carrito-error" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <footer class="carrito-drawer__footer">
+        <div class="carrito-drawer__resumen">
+          <span>Total</span>
+          <strong id="carrito-modal-total">$0</strong>
+        </div>
+        <button type="submit" form="carrito-form" class="carrito-drawer__enviar">Enviar pedido por WhatsApp</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Orden: config → datos → lógica → carrito → render → orquestador -->
   <script src="config.js"></script>
   <script src="js/datos-prueba.js"></script>
   <script src="js/csv.js"></script>
+  <script src="js/carrito.js"></script>
   <script src="js/render.js"></script>
   <script src="js/app.js"></script>
 </body>

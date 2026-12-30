@@ -36,8 +36,10 @@ const CONFIG = {
 
   // Funciones activables
   funciones: {
-    modoDelivery: false, // Fase 4: activará el carrito
-    whatsapp: "",        // Fase 4: número para pedidos
+    modoDelivery: false,    // false = Solo Lectura; true = activa carrito y pedidos por WhatsApp
+    permitirModoUrl: true,  // true = permite ?modo=delivery o ?modo=carta en la URL (solo esa sesión)
+    whatsapp: "56946279902",
+    metodosPago: ["Efectivo", "Transferencia", "Tarjeta"],
     mostrarBuscador: true
   }
 };

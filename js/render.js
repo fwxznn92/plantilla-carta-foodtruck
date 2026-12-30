@@ -44,6 +44,7 @@ const Render = (() => {
       p.etiqueta ||= String(f.etiqueta || "").trim();
       p.imagen_url ||= String(f.imagen_url || "").trim();
       p.variantes.push({
+        id: String(f.id ?? "").trim() || `${kCat}::${kNom}::${String(f.opcion || "").trim().toLowerCase()}`,
         opcion: String(f.opcion || "").trim(),
         precio: Number(f.precio) || 0,
         agotado: esAgotado(f)
@@ -59,19 +60,64 @@ const Render = (() => {
     }));
   }
 
+  /** Control táctil de carrito (+ o - N +) solo si está disponible y en modo delivery. */
+  function htmlControlCantidad(v, p) {
+    if (v.agotado || p.agotado) return "";
+    const cant = typeof obtenerCantidad === "function" ? obtenerCantidad(v.id) : 0;
+    const etiqueta = v.opcion ? `${p.nombre} (${v.opcion})` : p.nombre;
+    if (cant <= 0) {
+      return `<button type="button" class="btn-agregar" data-accion="agregar" data-id="${esc(v.id)}" aria-label="Agregar ${esc(etiqueta)}">+</button>`;
+    }
+    return `
+      <div class="stepper" role="group" aria-label="Cantidad de ${esc(etiqueta)}">
+        <button type="button" class="stepper__btn" data-accion="restar" data-id="${esc(v.id)}" aria-label="Quitar uno">−</button>
+        <span class="stepper__cant" aria-live="polite">${cant}</span>
+        <button type="button" class="stepper__btn stepper__btn--mas" data-accion="agregar" data-id="${esc(v.id)}" aria-label="Agregar uno">+</button>
+      </div>`;
+  }
+
   /** HTML de la zona de precios de un plato. */
   function htmlPrecios(p) {
+    const delivery = typeof estaModoDeliveryActivo === "function" && estaModoDeliveryActivo();
+
     // Un solo precio sin opción: precio destacado
     if (p.variantes.length === 1 && !p.variantes[0].opcion) {
-      return `<div class="precio-unico">${formatoCLP(p.variantes[0].precio)}</div>`;
+      const v = p.variantes[0];
+      if (!delivery) {
+        return `<div class="precio-unico">${formatoCLP(v.precio)}</div>`;
+      }
+      const cant = !p.agotado && typeof obtenerCantidad === "function" ? obtenerCantidad(v.id) : 0;
+      return `
+        <div class="precio-unico-wrap ${cant > 0 ? "precio-unico-wrap--activo" : ""}">
+          <div class="precio-unico">${formatoCLP(v.precio)}</div>
+          ${htmlControlCantidad(v, p)}
+        </div>`;
     }
+
     // Varias opciones: pastillas lado a lado
-    const pastillas = p.variantes.map(v => `
-      <div class="opcion ${v.agotado && !p.agotado ? "opcion--agotada" : ""}">
-        <span class="opcion__nombre">${esc(v.opcion || "Único")}</span>
-        <span class="opcion__precio">${formatoCLP(v.precio)}</span>
-        ${v.agotado && !p.agotado ? '<span class="opcion__agotado">Agotado</span>' : ""}
-      </div>`).join("");
+    if (!delivery) {
+      const pastillas = p.variantes.map(v => `
+        <div class="opcion ${v.agotado && !p.agotado ? "opcion--agotada" : ""}">
+          <span class="opcion__nombre">${esc(v.opcion || "Único")}</span>
+          <span class="opcion__precio">${formatoCLP(v.precio)}</span>
+          ${v.agotado && !p.agotado ? '<span class="opcion__agotado">Agotado</span>' : ""}
+        </div>`).join("");
+      return `<div class="opciones">${pastillas}</div>`;
+    }
+
+    const pastillas = p.variantes.map(v => {
+      const agotada = v.agotado || p.agotado;
+      const cant = !agotada && typeof obtenerCantidad === "function" ? obtenerCantidad(v.id) : 0;
+      return `
+        <div class="opcion opcion--delivery ${v.agotado && !p.agotado ? "opcion--agotada" : ""} ${cant > 0 ? "opcion--en-carrito" : ""}">
+          <div class="opcion__info">
+            <span class="opcion__nombre">${esc(v.opcion || "Único")}</span>
+            <span class="opcion__precio">${formatoCLP(v.precio)}</span>
+            ${v.agotado && !p.agotado ? '<span class="opcion__agotado">Agotado</span>' : ""}
+          </div>
+          ${htmlControlCantidad(v, p)}
+        </div>`;
+    }).join("");
     return `<div class="opciones">${pastillas}</div>`;
   }
 
