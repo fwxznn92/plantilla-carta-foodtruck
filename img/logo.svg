@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="El Bajón Sobre Ruedas">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#25242A"/>
+      <stop offset="100%" stop-color="#101113"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo circular oscuro -->
+  <circle cx="120" cy="120" r="112" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="6"/>
+  <!-- Aro interior sutil -->
+  <circle cx="120" cy="120" r="101" fill="none" stroke="#FACC15" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Ícono minimalista de llama superior -->
+  <path d="M120 34 C126 44, 134 50, 132 60 C131 66, 126 70, 120 70 C114 70, 109 66, 108 60 C107 54, 111 48, 114 44 C114 49, 117 51, 119 48 C121 44, 119 38, 120 34 Z" fill="url(#flameGrad)"/>
+
+  <!-- Texto principal -->
+  <text x="120" y="114" text-anchor="middle" fill="#F4F4F6" font-family="'Barlow Condensed', 'Arial Narrow', Impact, sans-serif" font-weight="800" font-size="42" letter-spacing="1.5">EL BAJÓN</text>
+
+  <!-- Separador decorativo -->
+  <line x1="54" y1="128" x2="108" y2="128" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="120" cy="128" r="3.5" fill="#FACC15"/>
+  <line x1="132" y1="128" x2="186" y2="128" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Subtítulo en pastilla -->
+  <rect x="46" y="140" width="148" height="28" rx="14" fill="#431D0A" stroke="#F97316" stroke-width="1.5"/>
+  <text x="120" y="159" text-anchor="middle" fill="#FACC15" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="16" letter-spacing="2.8">SOBRE RUEDAS</text>
+
+  <!-- Detalle inferior: ruedas / estrellas -->
+  <circle cx="102" cy="188" r="2.5" fill="#F97316"/>
+  <circle cx="120" cy="188" r="3" fill="#FACC15"/>
+  <circle cx="138" cy="188" r="2.5" fill="#F97316"/>
+</svg>

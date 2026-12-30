@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Carta digital QR para food trucks — El Bajón Sobre Ruedas.">
+  <title>El Bajón Sobre Ruedas · Carta Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header de marca -->
+  <header class="header">
+    <!-- Logo centrado; si no carga, se muestra el texto como fallback -->
+    <div class="marca" id="marca">
+      <div class="marca__logo-wrap" id="marca-logo"></div>
+      <div class="marca__texto">
+        <h1 class="marca__nombre" id="marca-nombre"></h1>
+        <p class="marca__subtitulo" id="marca-subtitulo"></p>
+      </div>
+    </div>
+    <span class="pastilla pastilla--marca" id="marca-etiqueta" hidden></span>
+    <p class="header__desc" id="marca-desc"></p>
+    <span class="pastilla pastilla--horario" id="marca-horario"></span>
+  </header>
+
+  <!-- Barra sticky: buscador + categorías -->
+  <nav class="barra" id="barra" aria-label="Categorías de la carta">
+    <div class="buscador" id="buscador" hidden>
+      <input type="search" id="buscar" placeholder="Buscar plato o ingrediente…" autocomplete="off" aria-label="Buscar plato o ingrediente">
+    </div>
+    <div class="categorias" id="categorias"></div>
+  </nav>
+
+  <!-- Listado del menú -->
+  <main class="menu" id="menu" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer__fila"><span class="footer__etq">Horario</span> <span id="footer-horario"></span></p>
+    <p class="footer__fila"><span class="footer__etq">Ubicación</span> <span id="footer-ubicacion"></span></p>
+    <a class="footer__maps" id="footer-maps" target="_blank" rel="noopener" hidden>Ver en Google Maps</a>
+  </footer>
+
+  <!-- Orden: config → datos → lógica → orquestador -->
+  <script src="config.js"></script>
+  <script src="js/datos-prueba.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

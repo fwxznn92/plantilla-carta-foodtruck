@@ -1,0 +1,234 @@
+/* ==========================================================
+   styles.css — "Modo Oscuro Nocturno", mobile-first.
+   Todos los colores son variables CSS; app.js las sobrescribe
+   desde CONFIG.tema (los valores de aquí son solo respaldo).
+   ========================================================== */
+:root {
+  /* Colores (respaldo = paleta nocturna por defecto) */
+  --header-bg: #101113;
+  --page-bg: #151419;
+  --card-bg: #1F1E24;
+  --input-bg: #25242A;
+  --border: #36353B;
+  --primary: #F97316;
+  --primary-soft: #431D0A;
+  --secondary: #FACC15;
+  --secondary-soft: #2D2510;
+  --text: #F4F4F6;
+  --text-soft: #94959D;
+
+  /* Derivados (no dependen de la config del cliente) */
+  --line: #2C2B30;          /* divisores y bordes de tarjeta */
+  --agotado-bg: #3A1519;    /* fondo del badge "Agotado" */
+  --agotado-text: #FF8A8A;
+
+  /* Tipografía */
+  --font-title: "Barlow Condensed", "Oswald", Impact, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Medidas */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --gap: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body {
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Solo para lectores de pantalla */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 10px; padding: 22px 16px 20px;
+  color: var(--text);
+  /* Resplandor suave del color primario detrás del logo */
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 22%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
+    var(--header-bg);
+  border-bottom: 1px solid var(--line);
+}
+.marca { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.marca__logo-wrap { display: contents; }
+.marca__logo {
+  display: block; width: 100%; max-width: 220px; height: auto;
+  object-fit: contain; background: none; border: 0; border-radius: 0;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--primary) 35%, transparent));
+}
+
+/* Fallback tipográfico (se usa solo si el logo no carga) */
+.marca__nombre {
+  font-family: var(--font-title); font-weight: 800; text-transform: uppercase;
+  font-size: 2.6rem; line-height: .95; letter-spacing: .5px; color: var(--text);
+}
+.marca__subtitulo {
+  display: inline-block; margin-top: 8px; padding: 2px 12px;
+  font-family: var(--font-title); font-weight: 700; text-transform: uppercase;
+  font-size: 1.2rem; letter-spacing: 3px;
+  background: var(--primary); color: #fff;
+}
+/* Con logo: el título queda accesible pero oculto visualmente */
+.marca--con-logo .marca__texto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+}
+
+/* Pastillas del header */
+.pastilla {
+  display: inline-block; padding: 4px 14px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .6px;
+}
+.pastilla[hidden] { display: none; }
+.pastilla--marca {
+  background: var(--primary-soft); border: 1px solid var(--primary);
+  color: var(--secondary); text-transform: uppercase;
+}
+.header__desc { font-size: .95rem; font-weight: 600; color: var(--secondary); max-width: 34ch; }
+.pastilla--horario {
+  background: var(--secondary-soft); border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+  color: var(--secondary); font-size: .85rem;
+}
+
+/* ---------- Barra sticky ---------- */
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--page-bg) 92%, transparent); /* respaldo si no hay blur */
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.buscador { padding: 10px 14px 4px; }
+.buscador input {
+  width: 100%; height: 44px; padding: 0 16px;
+  font: inherit; font-size: 16px; /* 16px evita zoom en iOS */
+  color: var(--text); background: var(--input-bg);
+  border: 1px solid var(--border); border-radius: 999px; outline: none;
+}
+.buscador input::placeholder { color: var(--text-soft); }
+.buscador input:focus { border-color: var(--primary); }
+.categorias {
+  display: flex; gap: 8px; padding: 10px 14px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.categorias::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; scroll-snap-align: center;
+  min-height: 40px; padding: 0 16px; cursor: pointer;
+  font-family: var(--font-title); font-weight: 700; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: var(--text); background: var(--input-bg);
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.chip--activo { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ---------- Menú ---------- */
+.menu { padding: 8px 14px 24px; max-width: 720px; margin: 0 auto; }
+.categoria { padding-top: 14px; scroll-margin-top: 120px; }
+.categoria__titulo {
+  font-family: var(--font-title); font-weight: 800; text-transform: uppercase;
+  font-size: 1.9rem; letter-spacing: .5px; color: var(--text);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.categoria__titulo::before { content: ""; width: 6px; height: 1.6rem; background: var(--primary); border-radius: 3px; }
+.categoria__titulo::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.vacio { text-align: center; padding: 40px 10px; color: var(--text-soft); }
+
+/* ---------- Tarjeta ---------- */
+.tarjeta {
+  display: flex; align-items: flex-start; gap: var(--gap);
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+}
+.tarjeta__cuerpo { flex: 1; min-width: 0; } /* sin foto: ocupa todo el ancho */
+.tarjeta__foto {
+  flex: 0 0 96px; width: 96px; height: 96px; object-fit: cover;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+}
+.tarjeta__nombre { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--text); }
+.tarjeta__desc { margin-top: 4px; font-size: .9rem; color: var(--text-soft); }
+.tarjeta__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.tarjeta__badges:not(:empty) { margin-bottom: 6px; }
+.badge { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+/* Etiqueta especial ("100% Casero", "Para 2") */
+.badge--etiqueta { background: var(--secondary-soft); border: 1px solid var(--secondary); color: var(--secondary); }
+/* Agotado: rojo oscuro discreto */
+.badge--agotado { background: var(--agotado-bg); border: 1px solid rgba(255, 138, 138, .4); color: var(--agotado-text); }
+
+/* Precio único destacado */
+.precio-unico {
+  margin-top: 10px; font-family: var(--font-title); font-weight: 800;
+  font-size: 1.8rem; line-height: 1; color: var(--secondary);
+}
+
+/* Opciones en pastillas oscuras lado a lado */
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.opcion {
+  flex: 1 1 110px; display: flex; flex-direction: column; align-items: flex-start;
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--input-bg);
+}
+.opcion__nombre { font-size: .8rem; font-weight: 600; color: var(--text-soft); }
+.opcion__precio { font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1.1; color: var(--secondary); }
+.opcion__agotado {
+  margin-top: 2px; padding: 0 7px; border-radius: 999px; font-size: .68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  background: var(--agotado-bg); color: var(--agotado-text);
+}
+
+/* Variante agotada: atenuada y precio tachado */
+.opcion--agotada { opacity: .48; }
+.opcion--agotada .opcion__precio { text-decoration: line-through; }
+
+/* Plato completo agotado */
+.tarjeta--agotada { opacity: .48; }
+.tarjeta--agotada .precio-unico,
+.tarjeta--agotada .opcion__precio { text-decoration: line-through; }
+
+/* ---------- Skeleton de carga ---------- */
+.skeleton {
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; margin: 14px 0 10px;
+  display: grid; gap: 10px;
+}
+.skeleton span {
+  display: block; height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, var(--border) 25%, var(--primary) 50%, var(--border) 75%);
+  background-size: 300% 100%; opacity: .35; animation: brillo 1.2s linear infinite;
+}
+.skeleton span:nth-child(1) { width: 55%; height: 18px; }
+.skeleton span:nth-child(3) { width: 30%; }
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton span { animation: none; } }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--header-bg); color: var(--text-soft);
+  border-top: 1px solid var(--line);
+  padding: 22px 16px calc(22px + env(safe-area-inset-bottom));
+}
+.footer__fila { margin-bottom: 6px; }
+.footer__etq {
+  display: inline-block; min-width: 84px; font-family: var(--font-title); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--secondary);
+}
+.footer__maps {
+  display: inline-block; margin-top: 10px; padding: 10px 18px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-weight: 700; text-decoration: none;
+}
+.footer__maps[hidden], .buscador[hidden] { display: none; }
+
+/* ---------- Pantallas más grandes ---------- */
+@media (min-width: 600px) {
+  .marca__nombre { font-size: 3rem; }
+  .tarjeta__foto { flex-basis: 110px; width: 110px; height: 110px; }
+}
